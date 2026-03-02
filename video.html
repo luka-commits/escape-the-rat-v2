@@ -293,29 +293,15 @@
                 });
                 gsap.to(subline, {
                     opacity: 0, duration: 0.3, onComplete: () => {
-                        subline.textContent = "Here's a preview of your top business direction.";
+                        subline.textContent = "Redirecting you to your full business directions...";
                         gsap.to(subline, { opacity: 1, duration: 0.4 });
                     }
                 });
 
-                // Populate card
-                document.getElementById('teaser-name').textContent = teaser.directionName || '—';
-                document.getElementById('teaser-pitch').textContent = teaser.pitch || '—';
-                document.getElementById('teaser-founder-fit').textContent = teaser.founderFit || '—';
-                document.getElementById('teaser-market-signal').textContent = teaser.marketSignal || '—';
-
-                const remaining = (teaser.totalDirections || 3) - 1;
-                document.getElementById('teaser-remaining').textContent = remaining;
-
-                // Swap states
-                document.getElementById('results-loading').classList.add('hidden');
-                document.getElementById('results-ready').classList.remove('hidden');
-
-                // Animate cards in
-                gsap.to('.results-card', {
-                    opacity: 1, y: 0, duration: 0.6, stagger: 0.15, ease: "power3.out",
-                    delay: 0.2
-                });
+                // Redirect to full Ideas dashboard after brief pause
+                setTimeout(() => {
+                    window.location.href = `${PORTAL_URL}/d/${slug}/ideas`;
+                }, 2000);
             }
 
             // ==============================
