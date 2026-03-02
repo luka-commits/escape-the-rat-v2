@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escape the Rat — Find Your Business Direction</title>
+    <meta name="description"
+        content="Answer 4 questions. Get 3 business directions tailored to your skills, the market, and what you actually enjoy. Free. Personalized. No credit card.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'warm-plaster': '#EAE6DF',
+                        'terracotta': '#A84B2B',
+                        'charcoal': '#1F1F1D',
+                        'off-white': '#F5F1EB',
+                        'warm-mid': '#C4B9A8',
+                        'terracotta-light': '#D4734F',
+                    },
+                    fontFamily: {
+                        'serif': ['"Instrument Serif"', 'serif'],
+                        'sans': ['Manrope', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'card': '0 2px 8px rgba(31,31,29,0.08)',
+                        'form': '0 2px 12px rgba(31,31,29,0.07)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Manrope', sans-serif;
+            color: #3A3835;
+            background-color: #EAE6DF;
+            line-height: 1.6;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        @media (pointer: coarse) {
+            body {
+                cursor: auto;
+            }
+
+            .custom-cursor-dot,
+            .custom-cursor-ring {
+                display: none !important;
+            }
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6,
+        .font-serif {
+            font-family: 'Instrument Serif', serif;
+            font-weight: 400;
+            color: #1F1F1D;
+        }
+
+        input,
+        textarea,
+        select,
+        button,
+        a {
+            cursor: none;
+        }
+
+        @media (pointer: coarse) {
+
+            input,
+            textarea,
+            select,
+            button,
+            a {
+                cursor: auto;
+            }
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+        }
+
+        /* Noise Overlay */
+        .noise-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.12;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Custom Cursor */
+        .custom-cursor-dot {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 8px;
+            height: 8px;
+            background-color: #A84B2B;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+        }
+
+        .custom-cursor-ring {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 32px;
+            height: 32px;
+            border: 1px solid #A84B2B;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s, background-color 0.3s, border-color 0.3s, backdrop-filter 0.3s;
+        }
+
+        .cursor-hover .custom-cursor-ring {
+            width: 64px;
+            height: 64px;
+            backdrop-filter: blur(4px);
+            background-color: rgba(168, 75, 43, 0.1);
+        }
+
+        /* SplitType Line reveal prep */
+        .line {
+            overflow: hidden;
+        }
+
+        /* Magnetic button wrapper */
+        .magnetic-btn-wrap {
+            display: inline-block;
+            position: relative;
+        }
+
+        /* Custom Textarea Focus */
+        .textarea-wrap {
+            position: relative;
+        }
+
+        .textarea-wrap::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: #A84B2B;
+            transform: scaleY(0);
+            transform-origin: top;
+            transition: transform 0.3s ease;
+            border-top-left-radius: 8px;
+            border-bottom-left-radius: 8px;
+            z-index: 10;
+        }
+
+        .textarea-wrap:focus-within::before {
+            transform: scaleY(1);
+        }
+
+        /* Score Badge Pulse */
+        .score-pulse {
+            animation: pulse-opacity 2s infinite ease-in-out;
+        }
+
+        @keyframes pulse-opacity {
+            0% {
+                opacity: 0.7;
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0.7;
+            }
+        }
+
+        /* Placeholder cards float */
+        .float-card {
+            animation: float 4s infinite ease-in-out;
+        }
+
+        .float-card:nth-child(2) {
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-4px);
+            }
+
+            100% {
+                transform: translateY(0);
+            }
+        }
+
+        /* Form card hover */
+        .form-card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .form-card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(31, 31, 29, 0.09);
+        }
+
+        /* Animated Grid Pattern */
+        .animated-grid {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.6;
+            -webkit-mask-image: radial-gradient(600px circle at center, white, transparent);
+            mask-image: radial-gradient(600px circle at center, white, transparent);
+        }
+
+        @keyframes pan-grid {
+            0% {
+                transform: translateY(0);
+            }
+
+            100% {
+                transform: translateY(40px);
+            }
+        }
+
+        .grid-rect {
+            animation: pan-grid 3s linear infinite;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col font-sans antialiased text-[#3A3835] bg-warm-plaster relative">
+
+    <div class="noise-overlay"></div>
+    <div class="custom-cursor-dot"></div>
+    <div class="custom-cursor-ring"></div>
+
+    <!-- 1. NAV -->
+    <nav class="sticky top-0 z-40 bg-warm-plaster/90 backdrop-blur-md border-b border-warm-mid">
+        <div class="max-w-[1200px] mx-auto px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-[10px] hover-target magnetic-nav-logo cursor-pointer">
+                <img src="logo.png" alt="Escape the Rat" width="44" height="44" style="object-fit:contain;">
+                <span class="font-serif text-charcoal text-[20px] ">Escape the Rat</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2. HERO -->
+    <section class="bg-warm-plaster py-[48px] lg:py-[100px] px-6 relative overflow-hidden">
+
+        <!-- Grid Pattern (Animated) -->
+        <div class="animated-grid flex items-center justify-center">
+            <svg class="absolute inset-0 h-full w-full stroke-warm-mid/30" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="hero-grid" width="40" height="40" patternUnits="userSpaceOnUse" x="-1" y="-1">
+                        <path d="M.5 40V.5H40" fill="none" stroke-dasharray="0" />
+                    </pattern>
+                </defs>
+                <rect width="100%" height="200%" y="-50%" stroke-width="0" fill="url(#hero-grid)" class="grid-rect" />
+            </svg>
+        </div>
+
+        <div class="max-w-[1200px] mx-auto flex flex-col lg:flex-row gap-12 lg:gap-16 items-start relative z-10">
+
+            <!-- Left col -->
+            <div class="w-full lg:w-[45%]">
+                <div class="hero-eyebrow text-terracotta font-semibold text-[12px] uppercase tracking-[0.15em] mb-4">
+                    Escape the Rat
+                </div>
+                <!-- V1 signature animation logic relies on "line" class wrap -->
+                <h1 class="hero-headline text-[44px] lg:text-[72px] leading-[1.05] text-charcoal mb-6">
+                    Find the business<br><em class="italic">you</em> should build.
+                </h1>
+
+                <div class="hero-subline-container mb-8">
+                    <p class="hero-subline text-[17px] lg:text-[18px] text-[#3A3835] leading-[1.65] max-w-[460px] mb-6">
+                        Stop guessing. Answer 4 questions based on the Ikigai framework and get 3 personalized business
+                        directions tailored to your exact skills and unfair advantages.
+                    </p>
+                    <div class="space-y-4 max-w-[400px]">
+                        <div class="hero-bullet flex items-center gap-3 text-[15px] font-medium text-[#3A3835]">
+                            <div
+                                class="w-8 h-8 rounded-full bg-terracotta/10 flex items-center justify-center shrink-0">
+                                <i class="ph-bold ph-lightbulb text-terracotta text-[15px]"></i>
+                            </div>
+                            Based on your natural gravity
+                        </div>
+                        <div class="hero-bullet flex items-center gap-3 text-[15px] font-medium text-[#3A3835]">
+                            <div
+                                class="w-8 h-8 rounded-full bg-terracotta/10 flex items-center justify-center shrink-0">
+                                <i class="ph-bold ph-chart-line-up text-terracotta text-[15px]"></i>
+                            </div>
+                            Optimized for market demand
+                        </div>
+                        <div class="hero-bullet flex items-center gap-3 text-[15px] font-medium text-[#3A3835]">
+                            <div
+                                class="w-8 h-8 rounded-full bg-terracotta/10 flex items-center justify-center shrink-0">
+                                <i class="ph-bold ph-clock text-terracotta text-[15px]"></i>
+                            </div>
+                            Takes less than 3 minutes
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-trust">
+                    <p class="text-[#8A7F72] text-[13px] font-medium text-charcoal">Free. No credit card. Personalized
+                        to you.</p>
+                </div>
+            </div>
+
+            <!-- Right col: Form Wizard -->
+            <div class="w-full lg:w-[55%] hero-form-wrap">
+                <div class="bg-white rounded-[16px] border border-warm-mid/60 p-6 sm:p-8 lg:p-[48px] shadow-form form-card-hover relative hover-target"
+                    id="ikigai-wrapper" style="box-shadow: 0 2px 12px rgba(31,31,29,0.07);">
+
+                    <!-- Progress Header -->
+                    <div class="flex items-center justify-between mb-8 border-b border-warm-mid/40 pb-6">
+                        <div class="flex flex-col">
+                            <div class="text-terracotta text-[12px] font-semibold tracking-[0.15em] uppercase mb-1">
+                                Step <span id="current-step-display">1</span> of 4
+                            </div>
+                            <h3 id="step-title-display"
+                                class="text-charcoal font-serif text-[26px] lg:text-[32px] leading-tight transition-opacity duration-300">
+                                Your Natural Gravity
+                            </h3>
+                        </div>
+                        <div class="flex gap-[6px]">
+                            <div class="w-[8px] h-[8px] rounded-full bg-terracotta step-dot" data-step="1"></div>
+                            <div class="w-[8px] h-[8px] rounded-full bg-warm-mid opacity-50 step-dot transition-colors duration-300"
+                                data-step="2"></div>
+                            <div class="w-[8px] h-[8px] rounded-full bg-warm-mid opacity-50 step-dot transition-colors duration-300"
+                                data-step="3"></div>
+                            <div class="w-[8px] h-[8px] rounded-full bg-warm-mid opacity-50 step-dot transition-colors duration-300"
+                                data-step="4"></div>
+                        </div>
+                    </div>
+
+                    <!-- Steps Container -->
+                    <div class="form-steps-container relative min-h-[180px]">
+                        <form id="ikigai-form" class="w-full">
+
+                            <!-- STEP 1 -->
+                            <div class="ikigai-step absolute top-0 left-0 w-full opacity-100 z-10" data-step="1">
+                                <label class="block font-semibold text-[15px] text-[#3A3835] mb-3">
+                                    What do people always come to you for help with?
+                                </label>
+                                <div class="textarea-wrap">
+                                    <textarea id="ikigai-q1" rows="4" required
+                                        placeholder="e.g. solving complex team conflicts, organizing messy data, writing pitches..."
+                                        class="hover-target w-full border border-warm-mid rounded-[8px] p-4 text-[15px] bg-[#FDFCFB] text-charcoal focus:bg-white focus:border-terracotta transition-all resize-none shadow-sm"></textarea>
+                                </div>
+                            </div>
+
+                            <!-- STEP 2 -->
+                            <div class="ikigai-step absolute top-0 left-0 w-full opacity-0 pointer-events-none"
+                                data-step="2">
+                                <label class="block font-semibold text-[15px] text-[#3A3835] mb-3">
+                                    What could you talk about for hours without getting bored?
+                                </label>
+                                <div class="textarea-wrap">
+                                    <textarea id="ikigai-q2" rows="4" required
+                                        placeholder="e.g. personal finance strategies, fitness programming, psychology..."
+                                        class="hover-target w-full border border-warm-mid rounded-[8px] p-4 text-[15px] bg-[#FDFCFB] text-charcoal focus:bg-white focus:border-terracotta transition-all resize-none shadow-sm"></textarea>
+                                </div>
+                            </div>
+
+                            <!-- STEP 3 -->
+                            <div class="ikigai-step absolute top-0 left-0 w-full opacity-0 pointer-events-none"
+                                data-step="3">
+                                <label class="block font-semibold text-[15px] text-[#3A3835] mb-3">
+                                    What frustrates you most about your specific industry right now?
+                                </label>
+                                <div class="textarea-wrap">
+                                    <textarea id="ikigai-q3" rows="4" required
+                                        placeholder="e.g. too much bureaucracy, terrible software UI, lack of transparency..."
+                                        class="hover-target w-full border border-warm-mid rounded-[8px] p-4 text-[15px] bg-[#FDFCFB] text-charcoal focus:bg-white focus:border-terracotta transition-all resize-none shadow-sm"></textarea>
+                                </div>
+                            </div>
+
+                            <!-- STEP 4 -->
+                            <div class="ikigai-step absolute top-0 left-0 w-full opacity-0 pointer-events-none"
+                                data-step="4">
+                                <label class="block font-semibold text-[15px] text-[#3A3835] mb-3">
+                                    If you had 6 months off work with full pay, what would you try to build?
+                                </label>
+                                <div class="textarea-wrap">
+                                    <textarea id="ikigai-q4" rows="3" required
+                                        placeholder="e.g. a niche consultancy, a community platform, physical products..."
+                                        class="hover-target w-full border border-warm-mid rounded-[8px] p-4 text-[15px] bg-[#FDFCFB] text-charcoal focus:bg-white focus:border-terracotta transition-all resize-none shadow-sm"></textarea>
+                                </div>
+
+                                <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block font-semibold text-[13px] text-charcoal mb-2">First
+                                            name</label>
+                                        <input type="text" id="ikigai-first-name" required placeholder="Jane"
+                                            class="hover-target w-full border border-warm-mid rounded-[8px] px-4 py-3 text-[15px] bg-[#FDFCFB] text-charcoal focus:bg-white focus:border-terracotta focus:ring-1 focus:ring-terracotta transition-all shadow-sm">
+                                    </div>
+                                    <div>
+                                        <label class="block font-semibold text-[13px] text-charcoal mb-2">Email</label>
+                                        <input type="email" id="ikigai-email" required placeholder="your@email.com"
+                                            class="hover-target w-full border border-warm-mid rounded-[8px] px-4 py-3 text-[15px] bg-[#FDFCFB] text-charcoal focus:bg-white focus:border-terracotta focus:ring-1 focus:ring-terracotta transition-all shadow-sm">
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Error message -->
+                    <p id="form-error" class="text-[#A84B2B] font-medium text-[13px] mt-3 hidden"></p>
+
+                    <!-- Wizard Controls -->
+                    <div class="flex items-center justify-between mt-8 pt-6 border-t border-warm-mid/40">
+                        <div class="magnetic-btn-wrap">
+                            <button type="button" id="btn-prev"
+                                class="hover-target font-bold text-[#8A7F72] text-[14px] flex items-center gap-2 hover:text-charcoal transition-colors opacity-0 pointer-events-none rounded-[4px]">
+                                &larr; Back
+                            </button>
+                        </div>
+
+                        <div class="ml-auto flex items-center">
+                            <div class="magnetic-btn-wrap" id="btn-next-wrap">
+                                <button type="button" id="btn-next"
+                                    class="hover-target bg-charcoal hover:bg-[#2B2B28] text-off-white font-bold text-[14px] rounded-[4px] px-6 py-3 transition-colors shadow-lg flex items-center gap-[4px] transform hover:-translate-y-[1px]">
+                                    <span>Next</span>
+                                    <span>&rarr;</span>
+                                </button>
+                            </div>
+                            <div class="magnetic-btn-wrap hidden" id="btn-submit-wrap">
+                                <button type="submit" form="ikigai-form" id="btn-submit"
+                                    class="hover-target bg-terracotta hover:bg-terracotta-light text-off-white font-bold text-[14px] rounded-[4px] px-7 py-3 transition-colors shadow-lg flex items-center gap-[4px] transform hover:-translate-y-[1px]">
+                                    <span id="btn-submit-text">Get My Business Directions</span>
+                                    <span id="btn-submit-loading" class="hidden">
+                                        <svg class="animate-spin h-4 w-4 inline ml-1" viewBox="0 0 24 24">
+                                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor"
+                                                stroke-width="4" fill="none" />
+                                            <path class="opacity-75" fill="currentColor"
+                                                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+                                        </svg>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- 4. WHAT YOU'LL GET -->
+    <section class="bg-warm-plaster py-[48px] lg:py-[100px] px-6">
+        <div class="max-w-[600px] mx-auto text-center flex flex-col items-center">
+            <div class="text-terracotta font-semibold text-[12px] uppercase tracking-[0.15em] mb-4">What you'll get
+            </div>
+            <h2 class="text-[36px] lg:text-[44px] font-serif text-charcoal mb-10 leading-[1.05]">A preview of your top
+                direction</h2>
+
+            <!-- Teaser Card -->
+            <div class="teaser-card bg-white rounded-[16px] border border-warm-mid/50 p-6 lg:p-8 text-left w-full hover-target relative z-10 mx-auto"
+                style="box-shadow: 0 2px 8px rgba(31,31,29,0.08);">
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="text-terracotta font-semibold text-[11px] uppercase tracking-[0.15em]">Top
+                        Direction</span>
+                    <i class="ph-fill ph-star text-terracotta text-[14px]"></i>
+                </div>
+                <h3 class="font-serif text-[28px] lg:text-[32px] text-charcoal mb-3">Your #1 business direction</h3>
+                <p class="text-[16px] text-[#8A7F72] leading-relaxed mb-6 font-medium">A one-line pitch tailored to your
+                    strengths, market demand, and what you actually enjoy doing.</p>
+                <div class="flex flex-wrap gap-3">
+                    <div
+                        class="score-badge flex items-center gap-[6px] bg-[#FDFCFB] border border-warm-mid/40 rounded-full px-4 py-2 shadow-sm">
+                        <i class="ph-fill ph-user text-terracotta text-[16px]"></i>
+                        <span class="text-[13px] font-bold text-charcoal">Founder Fit: <span
+                                class="text-terracotta score-pulse inline-block">?</span>/10</span>
+                    </div>
+                    <div
+                        class="score-badge flex items-center gap-[6px] bg-[#FDFCFB] border border-warm-mid/40 rounded-full px-4 py-2 shadow-sm">
+                        <i class="ph-fill ph-chart-line-up text-terracotta text-[16px]"></i>
+                        <span class="text-[13px] font-bold text-charcoal">Market Signal: <span
+                                class="text-terracotta score-pulse inline-block">?</span>/10</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Blurred cards -->
+            <div class="w-[94%] max-w-[564px] mx-auto relative -mt-4 z-0 pointer-events-none">
+                <div
+                    class="float-card bg-white/60 rounded-[12px] border border-warm-mid/30 p-5 mb-2 shadow-sm blur-[4px]">
+                    <div class="h-4 w-1/3 bg-charcoal/20 rounded mb-2"></div>
+                    <div class="h-3 w-2/3 bg-charcoal/10 rounded"></div>
+                </div>
+                <div
+                    class="float-card bg-white/40 rounded-[12px] border border-warm-mid/20 p-5 shadow-sm blur-[6px] -mt-2 mx-auto w-[94%]">
+                    <div class="h-4 w-1/4 bg-charcoal/10 rounded mb-2"></div>
+                    <div class="h-3 w-1/2 bg-charcoal/5 rounded"></div>
+                </div>
+            </div>
+
+            <p class="text-[14px] text-charcoal font-semibold mt-6 tracking-wide">+ 2 more directions</p>
+        </div>
+    </section>
+
+    <!-- 5. FOOTER -->
+    <footer class="bg-charcoal text-[#8A7F72] py-8 px-6">
+        <div
+            class="max-w-[1200px] mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-[13px] font-medium">
+            <span>&copy; 2026 Escape the Rat. All rights reserved.</span>
+            <div class="flex items-center gap-6">
+                <div class="magnetic-btn-wrap">
+                    <a href="./privacy-policy.html"
+                        class="hover-target hover:text-off-white transition-colors duration-300">Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- GSAP & SplitType -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/split-type"></script>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const PORTAL_URL = 'https://portal-gamma-seven.vercel.app';
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            // ==============================
+            // Custom Cursor Logic
+            // ==============================
+            if (window.matchMedia("(pointer: fine)").matches) {
+                const dot = document.querySelector('.custom-cursor-dot');
+                const ring = document.querySelector('.custom-cursor-ring');
+
+                let mouseX = window.innerWidth / 2;
+                let mouseY = window.innerHeight / 2;
+
+                const xToDot = gsap.quickTo(dot, "x", { duration: 0.1, ease: "power3" });
+                const yToDot = gsap.quickTo(dot, "y", { duration: 0.1, ease: "power3" });
+
+                const xToRing = gsap.quickTo(ring, "x", { duration: 0.3, ease: "power3" });
+                const yToRing = gsap.quickTo(ring, "y", { duration: 0.3, ease: "power3" });
+
+                window.addEventListener("mousemove", (e) => {
+                    xToDot(e.clientX);
+                    yToDot(e.clientY);
+                    xToRing(e.clientX);
+                    yToRing(e.clientY);
+                });
+
+                // Hover states
+                document.querySelectorAll('.hover-target').forEach(el => {
+                    el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+                    el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+                });
+
+                // Magnetic Buttons
+                const magneticElements = document.querySelectorAll('.magnetic-btn-wrap');
+                magneticElements.forEach(wrap => {
+                    const btn = wrap.querySelector('a, button, span, img');
+                    if (!btn) return;
+                    wrap.addEventListener('mousemove', (e) => {
+                        const rect = wrap.getBoundingClientRect();
+                        const x = e.clientX - rect.left - rect.width / 2;
+                        const y = e.clientY - rect.top - rect.height / 2;
+                        gsap.to(btn, { x: x * 0.3, y: y * 0.3, duration: 0.3, ease: "power2.out" });
+                    });
+                    wrap.addEventListener('mouseleave', () => {
+                        gsap.to(btn, { x: 0, y: 0, duration: 1, ease: "elastic.out(1, 0.3)" });
+                    });
+                });
+            }
+
+            // ==============================
+            // Animations
+            // ==============================
+            if (!reducedMotion) {
+                // Intro Sequence
+                // Apply SplitType to headline and wrap in lines for v1 signature animation
+                const splitHeadline = new SplitType('.hero-headline', { types: 'lines' });
+                splitHeadline.lines.forEach(line => {
+                    const wrapper = document.createElement('div');
+                    wrapper.classList.add('line');
+                    line.parentNode.insertBefore(wrapper, line);
+                    wrapper.appendChild(line);
+                });
+
+                const tl = gsap.timeline();
+
+                // 2. Eyebrow fade up (-0.3s before headline starts as requested)
+                tl.fromTo('.hero-eyebrow',
+                    { opacity: 0, y: 4 },
+                    { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" },
+                    0
+                );
+
+                // 1. Headline SplitType reveal
+                tl.fromTo(splitHeadline.lines,
+                    { y: "115%" },
+                    { y: "0%", stagger: 0.15, duration: 1, ease: "power4.out" },
+                    0.3 // Starts 0.3s after start
+                );
+
+                // 3. Subline and bullets fade up
+                tl.fromTo(['.hero-subline', '.hero-bullet'],
+                    { opacity: 0, y: 20 },
+                    { opacity: 1, y: 0, stagger: 0.1, duration: 0.6, ease: "power2.out" },
+                    0.6 // Starts 0.3s after headline starts
+                );
+
+                // 4. Form Card slide up
+                tl.fromTo('.hero-form-wrap',
+                    { opacity: 0, y: 40 },
+                    { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" },
+                    0.5 // 0.2s delay after headline start (headline is 0.3, so 0.5)
+                );
+
+                // 5. Trust line fade in
+                tl.fromTo('.hero-trust',
+                    { opacity: 0 },
+                    { opacity: 1, duration: 0.5, ease: "power2.out" },
+                    1.3 // 0.8s after form appears
+                );
+
+                // Scroll: How it works steps
+                gsap.from('.hiw-step', {
+                    scrollTrigger: {
+                        trigger: '.hiw-step',
+                        start: 'top 85%'
+                    },
+                    opacity: 0,
+                    y: 30,
+                    stagger: 0.15,
+                    duration: 0.6,
+                    ease: "power2.out"
+                });
+
+                gsap.from('.hiw-num', {
+                    scrollTrigger: {
+                        trigger: '.hiw-step',
+                        start: 'top 85%'
+                    },
+                    scale: 0.8,
+                    stagger: 0.15,
+                    duration: 0.6,
+                    ease: "back.out(1.5)"
+                });
+
+                // Scroll: What you'll get preview card
+                gsap.fromTo('.teaser-card',
+                    { clipPath: 'inset(8% 8% 8% 8%)', scale: 0.96 },
+                    {
+                        clipPath: 'inset(0% 0% 0% 0%)',
+                        scale: 1,
+                        duration: 1.2,
+                        ease: "power4.inOut",
+                        scrollTrigger: {
+                            trigger: '.teaser-card',
+                            start: 'top 85%'
+                        }
+                    }
+                );
+            }
+
+            // ==============================
+            // Form Wizard Logic
+            // ==============================
+            let currentStep = 1;
+            const totalSteps = 4;
+            const btnPrev = document.getElementById('btn-prev');
+            const btnNext = document.getElementById('btn-next');
+            const btnSubmit = document.getElementById('btn-submit');
+            const btnNextWrap = document.getElementById('btn-next-wrap');
+            const btnSubmitWrap = document.getElementById('btn-submit-wrap');
+            const stepDisplay = document.getElementById('current-step-display');
+            const titleDisplay = document.getElementById('step-title-display');
+            const container = document.querySelector('.form-steps-container');
+            const formError = document.getElementById('form-error');
+            const dots = document.querySelectorAll('.step-dot');
+
+            const stepTitles = {
+                1: "Your Natural Gravity",
+                2: "Your Deep Interests",
+                3: "Industry Frustrations",
+                4: "The 6-Month Blank Check"
+            };
+
+            function updateFormHeight(stepIndex) {
+                const targetStep = document.querySelector(`.ikigai-step[data-step="${stepIndex}"]`);
+                if (targetStep && container) {
+                    gsap.to(container, { minHeight: targetStep.offsetHeight, duration: 0.3, ease: "power2.out" });
+                }
+            }
+
+            window.addEventListener('load', () => updateFormHeight(1));
+            window.addEventListener('resize', () => {
+                if (window.innerWidth > 1024) { updateFormHeight(currentStep); }
+            });
+
+            function goToStep(targetStepNum) {
+                // Validate if moving forward
+                if (targetStepNum > currentStep) {
+                    const currentStepEl = document.querySelector(`.ikigai-step[data-step="${currentStep}"]`);
+                    const textarea = currentStepEl.querySelector('textarea, input');
+                    if (textarea && !textarea.value.trim()) {
+                        gsap.to(textarea, { x: 5, duration: 0.05, yoyo: true, repeat: 5 });
+                        textarea.focus();
+                        return;
+                    }
+                }
+
+                const isForward = targetStepNum > currentStep;
+                const outX = isForward ? -30 : 30;
+                const inX = isForward ? 30 : -30;
+
+                const currentEl = document.querySelector(`.ikigai-step[data-step="${currentStep}"]`);
+                const targetEl = document.querySelector(`.ikigai-step[data-step="${targetStepNum}"]`);
+
+                gsap.to(currentEl, {
+                    opacity: 0, x: outX, duration: 0.3, ease: "power2.inOut",
+                    onComplete: () => {
+                        currentEl.classList.remove('opacity-100', 'z-10');
+                        currentEl.classList.add('opacity-0', 'pointer-events-none');
+
+                        targetEl.classList.remove('opacity-0', 'pointer-events-none');
+                        targetEl.classList.add('opacity-100', 'z-10');
+                        updateFormHeight(targetStepNum);
+
+                        // Title morph and number update
+                        gsap.to(titleDisplay, {
+                            opacity: 0, duration: 0.15, onComplete: () => {
+                                titleDisplay.textContent = stepTitles[targetStepNum];
+                                gsap.to(titleDisplay, { opacity: 1, duration: 0.15 });
+                            }
+                        });
+                        stepDisplay.textContent = targetStepNum;
+
+                        gsap.fromTo(targetEl,
+                            { opacity: 0, x: inX },
+                            { opacity: 1, x: 0, duration: 0.4, ease: "power2.out" }
+                        );
+
+                        const input = targetEl.querySelector('textarea, input');
+                        // Use matchMedia to not auto focus on mobile which pops keyboard
+                        if (input && window.matchMedia("(pointer: fine)").matches) {
+                            setTimeout(() => input.focus(), 50);
+                        }
+
+                        currentStep = targetStepNum;
+
+                        // Update dots
+                        dots.forEach((dot, index) => {
+                            if (index + 1 === currentStep) {
+                                dot.classList.replace('bg-warm-mid', 'bg-terracotta');
+                                dot.classList.remove('opacity-50');
+                                gsap.fromTo(dot, { scale: 1 }, { scale: 1.3, duration: 0.15, yoyo: true, repeat: 1 });
+                            } else if (index + 1 < currentStep) {
+                                dot.classList.replace('bg-warm-mid', 'bg-terracotta');
+                                dot.classList.remove('opacity-50');
+                            } else {
+                                dot.classList.replace('bg-terracotta', 'bg-warm-mid');
+                                dot.classList.add('opacity-50');
+                            }
+                        });
+
+                        // Update buttons
+                        if (currentStep === 1) {
+                            gsap.to(btnPrev, { opacity: 0, duration: 0.2, onComplete: () => btnPrev.classList.add('pointer-events-none') });
+                        } else {
+                            btnPrev.classList.remove('pointer-events-none');
+                            gsap.to(btnPrev, { opacity: 1, duration: 0.2 });
+                        }
+
+                        if (currentStep === totalSteps) {
+                            gsap.to(btnNextWrap, {
+                                opacity: 0, duration: 0.2, onComplete: () => {
+                                    btnNextWrap.classList.add('hidden');
+                                    btnSubmitWrap.classList.remove('hidden');
+                                    gsap.fromTo(btnSubmitWrap, { opacity: 0, x: 20 }, { opacity: 1, x: 0, duration: 0.3 });
+                                }
+                            });
+                        } else if (currentStep === totalSteps - 1 && isForward === false) {
+                            gsap.to(btnSubmitWrap, {
+                                opacity: 0, duration: 0.2, onComplete: () => {
+                                    btnSubmitWrap.classList.add('hidden');
+                                    btnNextWrap.classList.remove('hidden');
+                                    gsap.fromTo(btnNextWrap, { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.3 });
+                                }
+                            });
+                        }
+                    }
+                });
+            }
+
+            btnNext.addEventListener('click', () => {
+                if (currentStep < totalSteps) goToStep(currentStep + 1);
+            });
+
+            btnPrev.addEventListener('click', () => {
+                if (currentStep > 1) goToStep(currentStep - 1);
+            });
+
+            // Enter key to advance
+            document.querySelectorAll('.ikigai-step textarea').forEach(txt => {
+                txt.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' && !e.shiftKey) {
+                        e.preventDefault();
+                        if (currentStep < totalSteps) btnNext.click();
+                        else btnSubmit.click();
+                    }
+                });
+            });
+
+            // Form Submit Logic
+            const form = document.getElementById('ikigai-form');
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                formError.classList.add('hidden');
+
+                const q1 = document.getElementById('ikigai-q1').value.trim();
+                const q2 = document.getElementById('ikigai-q2').value.trim();
+                const q3 = document.getElementById('ikigai-q3').value.trim();
+                const q4 = document.getElementById('ikigai-q4').value.trim();
+                const firstName = document.getElementById('ikigai-first-name').value.trim();
+                const email = document.getElementById('ikigai-email').value.trim();
+
+                if (!q1 || !q2 || !q3 || !q4 || !firstName || !email) {
+                    formError.textContent = 'Please fill in all fields.';
+                    formError.classList.remove('hidden');
+                    return;
+                }
+
+                // Disable submit
+                btnSubmit.disabled = true;
+                document.getElementById('btn-submit-text').textContent = 'Creating your directions...';
+                document.getElementById('btn-submit-loading').classList.remove('hidden');
+
+                try {
+                    const res = await fetch(PORTAL_URL + '/api/lead-magnet', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ firstName, email, q1, q2, q3, q4 }),
+                    });
+                    const data = await res.json();
+
+                    if (data.error) throw new Error(data.error);
+                    const slug = data.slug;
+
+                    fetch(PORTAL_URL + '/api/lead-magnet/generate', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ slug }),
+                    }).catch(() => { });
+
+                    window.location.href = `video.html?slug=${encodeURIComponent(slug)}`;
+
+                } catch (err) {
+                    formError.textContent = err.message || 'Something went wrong. Please try again.';
+                    formError.classList.remove('hidden');
+                    btnSubmit.disabled = false;
+                    document.getElementById('btn-submit-text').textContent = 'Get My Business Directions';
+                    document.getElementById('btn-submit-loading').classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

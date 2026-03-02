@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Results — Escape the Rat</title>
+    <meta name="description" content="Watch how we validate business ideas while your personalized results generate.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'warm-plaster': '#EAE6DF',
+                        'terracotta': '#A84B2B',
+                        'charcoal': '#1F1F1D',
+                        'off-white': '#F5F1EB',
+                        'warm-mid': '#C4B9A8',
+                        'terracotta-light': '#D4734F',
+                    },
+                    fontFamily: {
+                        'serif': ['"Instrument Serif"', 'serif'],
+                        'sans': ['Manrope', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Manrope', sans-serif;
+            color: #1F1F1D;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .font-serif {
+            font-family: 'Instrument Serif', serif;
+            font-weight: 400;
+        }
+
+        @keyframes pulse-slow {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
+        }
+        .animate-pulse-slow { animation: pulse-slow 2s ease-in-out infinite; }
+
+        @keyframes dots {
+            0% { content: ''; }
+            25% { content: '.'; }
+            50% { content: '..'; }
+            75% { content: '...'; }
+        }
+        .loading-dots::after {
+            content: '';
+            animation: dots 1.5s steps(4, end) infinite;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col">
+
+    <!-- NAV -->
+    <nav class="bg-charcoal px-6 py-5">
+        <div class="max-w-[1000px] mx-auto">
+            <img src="logo.png" alt="Escape the Rat" class="h-7 brightness-0 invert">
+        </div>
+    </nav>
+
+    <!-- VIDEO SECTION -->
+    <section class="bg-charcoal px-6 pb-16 pt-4">
+        <div class="max-w-[800px] mx-auto text-center">
+
+            <!-- Dynamic Headline -->
+            <h1 id="video-headline" class="text-[28px] lg:text-[40px] leading-[1.12] text-off-white mb-2">
+                While you watch, we're analyzing your answers.
+            </h1>
+            <p id="video-subline" class="text-off-white/60 text-[15px] mb-8">
+                Miguel breaks down how we validate business ideas in under 12 weeks.
+            </p>
+
+            <!-- Video Placeholder (16:9) -->
+            <div class="relative w-full rounded-[12px] overflow-hidden bg-[#2B2B28] border border-[#3A3835]" style="padding-bottom: 56.25%;">
+                <div class="absolute inset-0 flex flex-col items-center justify-center gap-4">
+                    <div class="w-16 h-16 rounded-full bg-terracotta/20 flex items-center justify-center">
+                        <i class="ph-fill ph-play text-terracotta text-[28px] ml-1"></i>
+                    </div>
+                    <span class="text-off-white/40 text-[14px]">Video coming soon</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RESULTS SECTION -->
+    <section class="bg-off-white px-6 py-16 lg:py-20">
+        <div class="max-w-[800px] mx-auto">
+
+            <!-- LOADING STATE -->
+            <div id="results-loading" class="text-center">
+                <div class="flex items-center justify-center gap-3 mb-6">
+                    <div class="w-3 h-3 rounded-full bg-terracotta animate-pulse-slow"></div>
+                    <p class="text-[16px] text-[#3A3835] font-medium loading-dots">
+                        Generating your personalized business directions
+                    </p>
+                </div>
+                <p class="text-[14px] text-[#8A7F72] mb-10">This usually takes about 2 minutes.</p>
+
+                <!-- Skeleton Cards -->
+                <div class="space-y-4">
+                    <!-- Skeleton 1 (larger, "top pick") -->
+                    <div class="bg-white rounded-[12px] border border-warm-mid/40 p-6 lg:p-8 animate-pulse">
+                        <div class="flex items-center gap-2 mb-4">
+                            <div class="h-4 w-20 bg-warm-mid/40 rounded"></div>
+                            <div class="h-4 w-4 bg-warm-mid/40 rounded-full"></div>
+                        </div>
+                        <div class="h-6 w-3/4 bg-warm-mid/30 rounded mb-3"></div>
+                        <div class="h-4 w-full bg-warm-mid/20 rounded mb-2"></div>
+                        <div class="h-4 w-2/3 bg-warm-mid/20 rounded mb-6"></div>
+                        <div class="flex gap-3">
+                            <div class="h-8 w-28 bg-warm-mid/20 rounded-full"></div>
+                            <div class="h-8 w-28 bg-warm-mid/20 rounded-full"></div>
+                        </div>
+                    </div>
+                    <!-- Skeleton 2 & 3 (blurred placeholders) -->
+                    <div class="opacity-30 blur-[2px] pointer-events-none">
+                        <div class="bg-white rounded-[12px] border border-warm-mid/40 p-5 mb-4">
+                            <div class="h-5 w-1/2 bg-warm-mid/30 rounded mb-2"></div>
+                            <div class="h-4 w-3/4 bg-warm-mid/20 rounded"></div>
+                        </div>
+                        <div class="bg-white rounded-[12px] border border-warm-mid/40 p-5">
+                            <div class="h-5 w-1/2 bg-warm-mid/30 rounded mb-2"></div>
+                            <div class="h-4 w-3/4 bg-warm-mid/20 rounded"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- READY STATE (hidden by default) -->
+            <div id="results-ready" class="hidden">
+                <!-- Top Direction Card -->
+                <div class="bg-white rounded-[12px] border border-warm-mid/40 p-6 lg:p-8 shadow-sm results-card" style="opacity:0;">
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="text-terracotta font-semibold text-[11px] uppercase tracking-wider">Top Direction</span>
+                        <i class="ph-fill ph-star text-terracotta text-[14px]"></i>
+                    </div>
+                    <h3 id="teaser-name" class="text-[22px] lg:text-[26px] text-charcoal mb-3">—</h3>
+                    <p id="teaser-pitch" class="text-[15px] text-[#3A3835] leading-relaxed mb-6">—</p>
+
+                    <div class="flex flex-wrap gap-3">
+                        <div class="flex items-center gap-2 bg-terracotta/8 rounded-full px-4 py-2">
+                            <i class="ph-bold ph-user text-terracotta text-[14px]"></i>
+                            <span class="text-[13px] font-semibold text-charcoal">Founder Fit: <span id="teaser-founder-fit" class="text-terracotta">—</span>/10</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-terracotta/8 rounded-full px-4 py-2">
+                            <i class="ph-bold ph-chart-line-up text-terracotta text-[14px]"></i>
+                            <span class="text-[13px] font-semibold text-charcoal">Market Signal: <span id="teaser-market-signal" class="text-terracotta">—</span>/10</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blurred placeholder cards -->
+                <div class="mt-4 opacity-40 blur-[3px] pointer-events-none results-card" style="opacity:0;">
+                    <div class="bg-white rounded-[12px] border border-warm-mid/40 p-5 mb-4">
+                        <div class="h-5 w-1/2 bg-warm-mid/30 rounded mb-2"></div>
+                        <div class="h-4 w-3/4 bg-warm-mid/20 rounded"></div>
+                    </div>
+                    <div class="bg-white rounded-[12px] border border-warm-mid/40 p-5">
+                        <div class="h-5 w-1/2 bg-warm-mid/30 rounded mb-2"></div>
+                        <div class="h-4 w-3/4 bg-warm-mid/20 rounded"></div>
+                    </div>
+                </div>
+
+                <p id="teaser-more-text" class="text-center text-[14px] text-[#8A7F72] mt-4">
+                    + <span id="teaser-remaining">2</span> more directions waiting &mdash; this is just a preview of your full research.
+                </p>
+            </div>
+
+            <!-- FALLBACK STATE (hidden by default) -->
+            <div id="results-fallback" class="hidden text-center">
+                <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-terracotta/10 mb-4">
+                    <i class="ph ph-envelope-simple text-terracotta text-[24px]"></i>
+                </div>
+                <h3 class="text-[22px] text-charcoal mb-2">Taking a bit longer than usual.</h3>
+                <p class="text-[15px] text-[#8A7F72] max-w-[400px] mx-auto">
+                    No worries — we'll email your results as soon as they're ready. In the meantime, you can book your strategy call below.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="bg-off-white px-6 pb-20">
+        <div class="max-w-[600px] mx-auto text-center">
+            <div class="border-t border-warm-mid/30 pt-16">
+                <h2 class="text-[30px] lg:text-[40px] leading-[1.1] text-charcoal mb-4">
+                    Want the full breakdown?<br><em class="italic">Let's talk.</em>
+                </h2>
+                <p class="text-[16px] text-[#3A3835] leading-relaxed mb-8 max-w-[480px] mx-auto">
+                    Book a free 30-minute strategy call. We'll walk through your results and map out your next steps.
+                </p>
+                <a href="https://cal.com/luka-knieling-gdfhtx/secret" target="_blank" rel="noopener"
+                    class="inline-block bg-terracotta hover:bg-[#8D3F24] text-off-white font-bold text-[16px] rounded-[4px] px-10 py-4 transition-colors shadow-lg">
+                    Book Your Strategy Call &rarr;
+                </a>
+                <p class="text-[13px] text-[#8A7F72] mt-4">
+                    No commitment. No pitch. Just your results + a plan.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-off-white px-6 py-6 border-t border-warm-mid/30">
+        <div class="max-w-[1000px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-[13px] text-[#8A7F72]">
+            <span>&copy; 2026 Escape the Rat. All rights reserved.</span>
+            <a href="./privacy-policy.html" class="hover:text-charcoal transition-colors">Privacy Policy</a>
+        </div>
+    </footer>
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const PORTAL_URL = 'https://portal-gamma-seven.vercel.app';
+            const params = new URLSearchParams(window.location.search);
+            const slug = params.get('slug');
+
+            // If no slug, show fallback immediately
+            if (!slug) {
+                document.getElementById('results-loading').classList.add('hidden');
+                document.getElementById('results-fallback').classList.remove('hidden');
+                document.getElementById('video-headline').textContent = "Something went wrong.";
+                document.getElementById('video-subline').textContent = "We couldn't find your results. Try submitting the form again.";
+                return;
+            }
+
+            // ==============================
+            // Polling Logic
+            // ==============================
+            let pollCount = 0;
+            const maxPolls = 18; // 18 * 10s = 3 minutes
+
+            const poll = setInterval(async () => {
+                pollCount++;
+                try {
+                    const res = await fetch(
+                        `${PORTAL_URL}/api/deliverables?slug=${encodeURIComponent(slug)}&skill=ideation&teaser=true`
+                    );
+                    const data = await res.json();
+
+                    if (data.ready && data.teaser) {
+                        clearInterval(poll);
+                        showTeaser(data.teaser);
+                    } else if (pollCount >= maxPolls) {
+                        clearInterval(poll);
+                        showFallback();
+                    }
+                } catch (err) {
+                    // Network error — keep trying unless maxed out
+                    if (pollCount >= maxPolls) {
+                        clearInterval(poll);
+                        showFallback();
+                    }
+                }
+            }, 10000); // Every 10 seconds
+
+            // ==============================
+            // Show Teaser
+            // ==============================
+            function showTeaser(teaser) {
+                // Update headline
+                const headline = document.getElementById('video-headline');
+                const subline = document.getElementById('video-subline');
+                gsap.to(headline, {
+                    opacity: 0, duration: 0.3, onComplete: () => {
+                        headline.textContent = "Your results are ready.";
+                        gsap.to(headline, { opacity: 1, duration: 0.4 });
+                    }
+                });
+                gsap.to(subline, {
+                    opacity: 0, duration: 0.3, onComplete: () => {
+                        subline.textContent = "Here's a preview of your top business direction.";
+                        gsap.to(subline, { opacity: 1, duration: 0.4 });
+                    }
+                });
+
+                // Populate card
+                document.getElementById('teaser-name').textContent = teaser.directionName || '—';
+                document.getElementById('teaser-pitch').textContent = teaser.pitch || '—';
+                document.getElementById('teaser-founder-fit').textContent = teaser.founderFit || '—';
+                document.getElementById('teaser-market-signal').textContent = teaser.marketSignal || '—';
+
+                const remaining = (teaser.totalDirections || 3) - 1;
+                document.getElementById('teaser-remaining').textContent = remaining;
+
+                // Swap states
+                document.getElementById('results-loading').classList.add('hidden');
+                document.getElementById('results-ready').classList.remove('hidden');
+
+                // Animate cards in
+                gsap.to('.results-card', {
+                    opacity: 1, y: 0, duration: 0.6, stagger: 0.15, ease: "power3.out",
+                    delay: 0.2
+                });
+            }
+
+            // ==============================
+            // Fallback
+            // ==============================
+            function showFallback() {
+                document.getElementById('results-loading').classList.add('hidden');
+                document.getElementById('results-fallback').classList.remove('hidden');
+
+                const headline = document.getElementById('video-headline');
+                gsap.to(headline, {
+                    opacity: 0, duration: 0.3, onComplete: () => {
+                        headline.textContent = "Almost there...";
+                        gsap.to(headline, { opacity: 1, duration: 0.4 });
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
