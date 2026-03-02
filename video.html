@@ -171,21 +171,16 @@
                     </div>
                 </div>
 
-                <!-- Blurred placeholder cards -->
-                <div class="mt-4 opacity-40 blur-[3px] pointer-events-none results-card" style="opacity:0;">
-                    <div class="bg-white rounded-[12px] border border-warm-mid/40 p-5 mb-4">
-                        <div class="h-5 w-1/2 bg-warm-mid/30 rounded mb-2"></div>
-                        <div class="h-4 w-3/4 bg-warm-mid/20 rounded"></div>
-                    </div>
-                    <div class="bg-white rounded-[12px] border border-warm-mid/40 p-5">
-                        <div class="h-5 w-1/2 bg-warm-mid/30 rounded mb-2"></div>
-                        <div class="h-4 w-3/4 bg-warm-mid/20 rounded"></div>
-                    </div>
+                <!-- CTA Button -->
+                <div class="text-center mt-8 results-card" style="opacity:0;">
+                    <p class="text-[14px] text-[#8A7F72] mb-4">
+                        This is just your top pick — <span id="teaser-remaining">2</span> more directions are waiting.
+                    </p>
+                    <a id="teaser-cta" href="#"
+                        class="inline-block bg-terracotta hover:bg-[#8D3F24] text-off-white font-bold text-[16px] rounded-[4px] px-10 py-4 transition-colors shadow-lg">
+                        See Your Full Report &rarr;
+                    </a>
                 </div>
-
-                <p id="teaser-more-text" class="text-center text-[14px] text-[#8A7F72] mt-4">
-                    + <span id="teaser-remaining">2</span> more directions waiting &mdash; this is just a preview of your full research.
-                </p>
             </div>
 
             <!-- FALLBACK STATE (hidden by default) -->
@@ -293,15 +288,34 @@
                 });
                 gsap.to(subline, {
                     opacity: 0, duration: 0.3, onComplete: () => {
-                        subline.textContent = "Redirecting you to your full business directions...";
+                        subline.textContent = "Here's a preview of your top business direction.";
                         gsap.to(subline, { opacity: 1, duration: 0.4 });
                     }
                 });
 
-                // Redirect to full Ideas dashboard after brief pause
-                setTimeout(() => {
-                    window.location.href = `${PORTAL_URL}/d/${slug}/ideas`;
-                }, 2000);
+                // Populate card
+                document.getElementById('teaser-name').textContent = teaser.directionName || '—';
+                document.getElementById('teaser-pitch').textContent = teaser.pitch || '—';
+                document.getElementById('teaser-founder-fit').textContent = teaser.founderFit || '—';
+                document.getElementById('teaser-market-signal').textContent = teaser.marketSignal || '—';
+
+                const remaining = (teaser.totalDirections || 3) - 1;
+                document.getElementById('teaser-remaining').textContent = remaining;
+
+                const dashboardUrl = `${PORTAL_URL}/d/${slug}/ideas`;
+
+                // Wire up CTA button
+                document.getElementById('teaser-cta').href = dashboardUrl;
+
+                // Swap states
+                document.getElementById('results-loading').classList.add('hidden');
+                document.getElementById('results-ready').classList.remove('hidden');
+
+                // Animate cards in
+                gsap.to('.results-card', {
+                    opacity: 1, y: 0, duration: 0.6, stagger: 0.15, ease: "power3.out",
+                    delay: 0.2
+                });
             }
 
             // ==============================
